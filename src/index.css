@@ -1,0 +1,194 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+:root {
+    /* Linear-style Dark Theme */
+    --bg-root: #0e0e10;
+    --bg-surface: #161618;
+    --bg-surface-hover: #1c1c1f;
+    --bg-surface-active: #242427;
+
+    --border-base: #27272a;
+    --border-highlight: #3f3f46;
+
+    --text-primary: #f4f4f5;
+    --text-secondary: #a1a1aa;
+    --text-tertiary: #71717a;
+
+    --accent-primary: #ffffff;
+    --accent-danger: #f87171;
+    --accent-warning: #fbbf24;
+    --accent-success: #34d399;
+    --accent-info: #60a5fa;
+
+    color-scheme: dark;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    background-color: var(--bg-root);
+    width: 600px;
+    height: 600px;
+    overflow: hidden;
+    color: var(--text-primary);
+    font-size: 13px;
+    /* Compact SaaS density */
+    line-height: 1.5;
+}
+
+#root {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- Component Utils --- */
+
+/* Surface Card */
+.ui-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-base);
+    border-radius: 8px;
+    /* Linear uses 6px or 8px */
+    transition: all 0.15s ease-out;
+}
+
+.ui-card:hover {
+    border-color: var(--border-highlight);
+    background-color: var(--bg-surface-hover);
+    /* No drop shadow for the "flat" look, maybe subtle */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Inputs */
+.ui-input {
+    background: transparent;
+    border: 1px solid var(--border-base);
+    border-radius: 6px;
+    color: var(--text-primary);
+    padding: 6px 12px;
+    font-size: 13px;
+    transition: border-color 0.15s ease;
+    width: 100%;
+}
+
+.ui-input:focus {
+    outline: none;
+    border-color: var(--text-secondary);
+    /* Concise focus */
+}
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-weight: 500;
+    font-size: 12px;
+    transition: all 0.1s ease-out;
+    cursor: pointer;
+    border: 1px solid transparent;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.btn-primary {
+    background-color: var(--accent-primary);
+    color: #000;
+    border-color: transparent;
+}
+
+.btn-primary:hover {
+    background-color: #e4e4e7;
+}
+
+.btn-secondary {
+    background-color: var(--bg-surface-active);
+    color: var(--text-primary);
+    border: 1px solid var(--border-base);
+}
+
+.btn-secondary:hover {
+    background-color: #27272a;
+    border-color: var(--border-highlight);
+}
+
+.btn-ghost {
+    background: transparent;
+    color: var(--text-secondary);
+}
+
+.btn-ghost:hover {
+    color: var(--text-primary);
+    background-color: var(--bg-surface-hover);
+}
+
+/* Badges */
+.badge {
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border: 1px solid transparent;
+}
+
+.badge-risk-high {
+    background: rgba(248, 113, 113, 0.1);
+    color: var(--accent-danger);
+    border-color: rgba(248, 113, 113, 0.2);
+}
+
+.badge-neutral {
+    background: var(--bg-surface-active);
+    color: var(--text-secondary);
+    border-color: var(--border-base);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border-base);
+    border-radius: 4px;
+    border: 2px solid var(--bg-root);
+    /* Creates padding effect */
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--border-highlight);
+}
+
+/* Animations */
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-slide-up {
+    animation: slideUp 0.2s ease-out forwards;
+}

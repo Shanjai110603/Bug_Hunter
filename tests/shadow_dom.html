@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shadow DOM Test Case</title>
+</head>
+
+<body>
+    <h1>Shadow DOM Test</h1>
+    <div id="host1"></div>
+    <div id="host2"></div>
+
+    <script>
+        // Setup Shadow DOM 1 (Open)
+        const host1 = document.getElementById('host1');
+        const shadow1 = host1.attachShadow({ mode: 'open' });
+        const secret1 = document.createElement('div');
+        secret1.id = 'shadow-secret-1';
+        secret1.innerText = 'SECRET_IN_OPEN_SHADOW';
+        shadow1.appendChild(secret1);
+
+        // Nested Shadow DOM
+        const nestedHost = document.createElement('div');
+        shadow1.appendChild(nestedHost);
+        const nestedShadow = nestedHost.attachShadow({ mode: 'open' });
+        const secret2 = document.createElement('span');
+        secret2.id = 'shadow-secret-2';
+        secret2.innerText = 'SECRET_IN_NESTED_SHADOW';
+        nestedShadow.appendChild(secret2);
+
+        // Add IDOR trigger
+        const link = document.createElement('a');
+        link.href = 'http://example.com/user?id=123';
+        link.innerText = 'Process User 123';
+        nestedShadow.appendChild(link);
+
+        // Setup Shadow DOM 2 (Closed) - Note: Browsers usually block access to closed shadow roots from outside
+        // but content scripts might have access depending on injection point, or we might miss them.
+        // Our iterator tries to access .shadowRoot. If it's closed, .shadowRoot is null.
+        // This test confirms we fail gracefully or handle what we can.
+        const host2 = document.getElementById('host2');
+        const shadow2 = host2.attachShadow({ mode: 'closed' });
+        const secret3 = document.createElement('p');
+        secret3.id = 'shadow-secret-3';
+        secret3.innerText = 'SECRET_IN_CLOSED_SHADOW';
+        shadow2.appendChild(secret3);
+
+        // Expose a helper to help 'manual' testing if we can't pierce closed
+        // host2._closedShadowRoot = shadow2; 
+    </script>
+</body>
+
+</html>
