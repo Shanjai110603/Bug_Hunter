@@ -6,7 +6,7 @@ import { Entropy } from '../../utils/entropy';
 import { v4 as uuidv4 } from 'uuid';
 
 export class JSAnalyzer implements IScanner {
-    id = 'secrets';
+    id = 'js_analysis';
     name = 'Secrets & JS Analyzer';
     description = 'Scans JavaScript for hardcoded secrets, API keys, and obfuscation.';
     enabled = true;

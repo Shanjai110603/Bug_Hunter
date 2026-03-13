@@ -8,7 +8,7 @@ export type FindingType =
     | 'SNIPER_FUZZ'
     | 'PRIVACY_TRACKER'
     | 'PRIVACY_COOKIE'
-    | 'FRAMEWORK' // New framework detection type
+    | 'FRAMEWORK'
     | 'HEADER_MISSING'
     | 'STORAGE_RISK'
     | 'INFO'
@@ -18,9 +18,20 @@ export type FindingType =
     | 'REFLECTION'
     | 'CLOUD_LEAK'
     | 'SOURCEMAP'
-    | 'SECRET' // Added SECRET type
+    | 'SECRET'
     | 'JS_RISK'
-    | 'CUSTOM_RULE';
+    | 'CUSTOM_RULE'
+    | 'OPEN_REDIRECT'
+    | 'CORS_MISCONFIG'
+    | 'POSTMESSAGE'
+    | 'PROTOTYPE_POLLUTION'
+    | 'SSRF_INDICATOR'
+    | 'CRLF'
+    | 'PATH_TRAVERSAL'
+    | 'CLICKJACK'
+    | 'SUBDOMAIN_TAKEOVER'
+    | 'SENSITIVE_DATA'
+    | 'GRAPHQL_ENDPOINT';
 
 export interface CustomRule {
     id: string;

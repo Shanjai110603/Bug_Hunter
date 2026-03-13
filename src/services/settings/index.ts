@@ -18,7 +18,14 @@ export interface AppSettings {
 }
 
 export const DEFAULT_SETTINGS: AppSettings = {
-    enabledScanners: ['dom_xss', 'secrets', 'idor', 'api_discovery', 'headers_audit', 'storage_audit'],
+    enabledScanners: [
+        'dom_xss', 'secrets', 'idor', 'api_discovery', 'headers_audit', 'storage_audit',
+        'tech_stack', 'jwt', 'comments', 'debug', 'reflection_scanner', 'cloud',
+        'link_health', 'console_errors', 'form_qa', 'content_qa', 'custom_rules',
+        'storage_privacy', 'fingerprint', 'js_analysis', 'libraries',
+        'open_redirect', 'cors', 'postmessage', 'prototype_pollution',
+        'ssrf', 'crlf', 'path_traversal', 'clickjack', 'subdomain_takeover', 'sensitive_data'
+    ],
     excludedDomains: [],
     riskThreshold: 'LOW',
     autoScan: true,

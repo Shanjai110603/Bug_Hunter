@@ -13,7 +13,6 @@ import { DebugScanner } from './detectors/debug';
 import { ReflectionScanner } from './detectors/reflection';
 import { CloudScanner } from './detectors/cloud';
 import { LinkHealthScanner } from './detectors/link_health';
-// import { AssetScanner } from './detectors/assets'; // TODO: This file doesn't exist
 import { ConsoleErrorScanner } from './detectors/console_errors';
 import { FormQAScanner } from './detectors/forms';
 import { ContentQAScanner } from './detectors/content_qa';
@@ -21,13 +20,25 @@ import { CustomRuleScanner } from './detectors/custom_rules';
 import { Sniper } from './detectors/sniper';
 import { Messaging } from '../services/messaging/protocol';
 import { MSG_ADD_FINDING, MSG_RESCAN, MSG_SNIPER_SCAN } from '../types';
-
 import { StoragePrivacyScanner } from './detectors/storage_privacy';
 import { FingerprintScanner } from './detectors/fingerprint';
 
+// New Vulnerability Detectors
+import { OpenRedirectScanner } from './detectors/open_redirect';
+import { CORSScanner } from './detectors/cors';
+import { PostMessageScanner } from './detectors/postmessage';
+import { PrototypePollutionScanner } from './detectors/prototype_pollution';
+import { SSRFScanner } from './detectors/ssrf';
+import { CRLFScanner } from './detectors/crlf';
+import { PathTraversalScanner } from './detectors/path_traversal';
+import { ClickjackScanner } from './detectors/clickjack';
+import { SubdomainTakeoverScanner } from './detectors/subdomain_takeover';
+import { SensitiveDataScanner } from './detectors/sensitive_data';
+import { GraphQLScanner } from './detectors/graphql';
+
 console.log("Bug Hunter: Content Script Loaded");
 
-// 1. Register Scanners
+// 1. Register Scanners (Original)
 ScannerRegistry.register(new SecretsScanner());
 ScannerRegistry.register(new TechStackScanner());
 ScannerRegistry.register(new DOMXSSScanner());
@@ -41,13 +52,25 @@ ScannerRegistry.register(new DebugScanner());
 ScannerRegistry.register(new ReflectionScanner());
 ScannerRegistry.register(new CloudScanner());
 ScannerRegistry.register(new LinkHealthScanner());
-// ScannerRegistry.register(new AssetScanner()); // TODO: File doesn't exist
 ScannerRegistry.register(new ConsoleErrorScanner());
 ScannerRegistry.register(new FormQAScanner());
 ScannerRegistry.register(new ContentQAScanner());
 ScannerRegistry.register(new CustomRuleScanner());
 ScannerRegistry.register(new StoragePrivacyScanner());
 ScannerRegistry.register(new FingerprintScanner());
+
+// 2. Register New Vulnerability Detectors
+ScannerRegistry.register(new OpenRedirectScanner());
+ScannerRegistry.register(new CORSScanner());
+ScannerRegistry.register(new PostMessageScanner());
+ScannerRegistry.register(new PrototypePollutionScanner());
+ScannerRegistry.register(new SSRFScanner());
+ScannerRegistry.register(new CRLFScanner());
+ScannerRegistry.register(new PathTraversalScanner());
+ScannerRegistry.register(new ClickjackScanner());
+ScannerRegistry.register(new SubdomainTakeoverScanner());
+ScannerRegistry.register(new SensitiveDataScanner());
+ScannerRegistry.register(new GraphQLScanner());
 
 // 2. Run Scanners on Idle (Check Scope First)
 const runScans = async () => {
